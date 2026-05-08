@@ -2,6 +2,7 @@ package com.example.lab05_20230420.Controller;
 
 import com.example.lab05_20230420.Entity.Customer;
 import com.example.lab05_20230420.Repository.CustomerRepository;
+import com.example.lab05_20230420.Repository.ProductRepository;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,20 +18,20 @@ import java.util.Optional;
 
 @Controller
 public class ProductController {
-    private final CustomerRepository customerRepo;
-    public CustomerController(CustomerRepository customerRepo) {
-        this.customerRepo = customerRepo;
+    private final ProductRepository productRepo;
+    public ProductController(ProductRepository productRepo) {
+        this.productRepo = productRepo;
     }
 
     @GetMapping
     public String listar(Model model) {
-        model.addAttribute("lista", customerRepo.findAll());
-        return "clientes/lista";
+        model.addAttribute("lista", productRepo.findAll());
+        return "productos/lista";
     }
 
     @GetMapping("/nuevo")
-    public String nuevo(@ModelAttribute("customer") Customer customer) {
-        return "clientes/formulario";
+    public String nuevo(@ModelAttribute("product") Customer customer) {
+        return "productos/formulario";
     }
 
     @GetMapping("/editar/{id}")
