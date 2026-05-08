@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <!--
+        Bootstrap se carga UNA SOLA VEZ aquí.
+        Todas las páginas que usen th:replace de este archivo
+        heredan automáticamente Bootstrap sin repetirlo.
+        ADAPTAR: cambiar el <title> en cada página hija.
+    -->
+    <title>NavBar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<!--
+══════════════════════════════════════════════════════════════
+ FRAGMENTO: navbar
+ ─────────────────────────────────────────────────────────────
+ th:fragment="navbar" le da nombre a este bloque.
+ Cualquier página lo inserta con una sola línea:
+   <nav th:replace="~{layout/base :: navbar}"></nav>
+   ↑ archivo                          ↑ nombre del fragmento
+
+ Lo que hace th:replace:
+   Borra el elemento donde lo pones y lo reemplaza
+   completamente por el contenido del fragmento.
+
+ ADAPTAR:
+   - "GTICS Lab" → nombre del sistema del lab
+   - th:href por las rutas que pida el lab
+   - Agregar o quitar links según lo que pidan
+══════════════════════════════════════════════════════════════
+-->
+<nav class="navbar navbar-dark bg-dark" th:fragment="navbar">
+    <div class="container">
+        <!--
+            @{/} genera la URL raíz: http://localhost:8080/
+            Siempre usar @{} para URLs en Thymeleaf.
+        -->
+        <a class="navbar-brand" th:href="@{/}">Facturación</a>
+        <div class="d-flex gap-3">
+            <a class="nav-link text-white" th:href="@{/clientes}">Clientes</a>
+            <a class="nav-link text-white" th:href="@{/productos}">Productos</a>
+            <a class="nav-link text-white" th:href="@{/comprobantes}">Comprobantes</a>
+            <!-- ADAPTAR: agregar más links según las rutas del lab -->
+        </div>
+    </div>
+</nav>
+
+<!--
+══════════════════════════════════════════════════════════════
+ FRAGMENTO: alertas
+ ─────────────────────────────────────────────────────────────
+ Muestra mensajes de éxito y error que vienen del controller.
+ Cualquier página lo inserta con:
+   <div th:replace="~{layout/base :: alertas}"></div>
+
+ Los mensajes los envía el controller con RedirectAttributes:
+   ra.addFlashAttribute("exito", "Texto de éxito")
+   ra.addFlashAttribute("error", "Texto de error")
+
+ Son flash → aparecen UNA SOLA VEZ después del redirect
+ y desaparecen solos. Si recargas la página ya no están.
+
+ th:if="${exito}" → solo muestra el div si existe el mensaje.
+ El nombre "exito" y "error" debe coincidir EXACTAMENTE con
+ el nombre que pusiste en el addFlashAttribute del controller.
+══════════════════════════════════════════════════════════════
+-->
+
+
+<!--
+══════════════════════════════════════════════════════════════
+ FRAGMENTO: footer
+ ─────────────────────────────────────────────────────────────
+ Cualquier página lo inserta con:
+   <footer th:replace="~{layout/base :: footer}"></footer>
+ ADAPTAR: cambiar el texto según el lab
+══════════════════════════════════════════════════════════════
+-->
+<footer class="text-center text-muted py-3 mt-5 border-top" th:fragment="footer">
+    <small>GTICS 2026-1</small>
+</footer>
+
+<!--
+    El JS de Bootstrap va al final del body.
+    Necesario para que funcionen los botones de cerrar alertas
+    y otros componentes interactivos de Bootstrap.
+-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

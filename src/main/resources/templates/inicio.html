@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!--
+        th:replace inserta el fragmento "head" de layout/base.html
+        Así no repites los <link> de Bootstrap en cada página.
+        La sintaxis es: ~{archivo :: nombreFragmento}
+    -->
+    <th:block th:replace="~{base :: head}"></th:block>
+    <title>Inicio</title>
+</head>
+<body>
+<nav th:replace="~{base :: navbar}"></nav>
+<div class="container mt-4">
+    <h2>Sistema de facturación electrónica</h2>
+
+</div>
+</body>
+</html>
