@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{layout/base :: head}"></th:block>
+    <title>Formulario Cliente</title>
+</head>
+<body>
+
+<nav th:replace="~{layout/base :: navbar}"></nav>
+
+<div class="container mt-4" style="max-width: 600px;">
+
+    <!--
+        Título dinámico: si id es null → "Nuevo", si tiene id → "Editar"
+        Esto funciona gracias al @ModelAttribute del controller que
+        siempre pone el objeto "estudiante" disponible en el HTML.
+    -->
+    <h2 th:text="${customer.id == null} ? 'Editar Cliente' : 'Nuevo Cliente'"></h2>
+
+    <!--
+    ══════════════════════════════════════════════════════════════
+     FORMULARIO CON @ModelAttribute
+
+     th:object="${estudiante}" → vincula el objeto del controller
+     th:action               → ruta del POST
+     method="post"           → método HTTP
+
+     Para cada campo:
+       th:field="*{campo}"
+         genera: name="campo" id="campo" value="${estudiante.campo}"
+         el value se rellena automáticamente en edición
+
+     Para mostrar errores:
+       th:classappend="${#fields.hasErrors('campo')} ? 'is-invalid'"
+         → Bootstrap agrega borde rojo si hay error
+       th:errors="*{campo}"
+         → muestra el mensaje definido en la entidad (@NotBlank, etc.)
+    ══════════════════════════════════════════════════════════════
+    -->
+    <form th:object="${customer}"
+          th:action="@{/clientes/guardar}"
+          method="post">
+
+        <!-- ID oculto: null = INSERT nuevo, con valor = UPDATE editar -->
+        <input type="hidden" th:field="*{id}">
+
+        <!-- ── String obligatorio ──────────────────────────── -->
+        <div class="mb-3">
+            <label class="form-label">Nombre *</label>
+            <input type="text" class="form-control"
+                   th:field="*{name}">
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('name')}"
+                 th:errors="*{name}">
+            </div>
+        </div>
+
+        <!-- ── String opcional ─────────────────────────────── -->
+        <div class="mb-3">
+            <label class="form-label">Tipo de documento *</label>
+            <select class="form-select"
+                    th:field="*{documentType}"
+                    th:classappend="${#fields.hasErrors('documentType')} ? 'is-invalid'">
+                <option value="">-- Seleccionar --</option>
+                <option value="DNI">DNI</option>
+                <option value="RUC">RUC</option>
+            </select>
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('documentType')}"
+                 th:errors="*{documentType}">
+            </div>
+        </div>
+
+        <!-- ── Select con opciones fijas ───────────────────── -->
+        <!--
+            th:field en <select> gestiona el "selected" automáticamente.
+            En edición, selecciona la opción que ya tenía el objeto.
+            ADAPTAR: cambiar opciones según el lab
+        -->
+        <div class="mb-3">
+            <label class="form-label">Numero de documento *</label>
+            <input type="text" class="form-control"
+                   th:field="*{document}">
+            <div class="invalid-feedback"
+                 th:if="${#fields.hasErrors('document')}"
+                 th:errors="*{document}">
+            </div>
+        </div>
+
+        <!-- ── Botones ──────────────────────────────────────── -->
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/clientes}" class="btn btn-secondary">Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

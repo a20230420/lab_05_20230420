@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <!--
+      th:replace inserta el fragmento "head" de layout/base.html
+      Así no repites los <link> de Bootstrap en cada página.
+      La sintaxis es: ~{archivo :: nombreFragmento}
+  -->
+  <th:block th:replace="~{layout/base :: head}"></th:block>
+  <title>Clientes</title>
+</head>
+<body>
+
+<!-- Fragmento navbar -->
+<nav th:replace="~{layout/base :: navbar}"></nav>
+
+<div class="container mt-4">
+
+  <h2>Lista de Clientes</h2>
+
+  <!-- Fragmento alertas (exito / error flash) -->
+  <!-- ══ BUSCADOR ═══════════════════════════════════════════════
+   Envía: GET /estudiantes?criterio=nombre&valor=Juan
+   Los "name" deben coincidir EXACTAMENTE con los @RequestParam
+   del controller: String criterio, String valor
+   ADAPTAR: agregar/quitar opciones del <select> según el lab
+═══════════════════════════════════════════════════════════════ -->
+  <!--
+      @{/estudiantes/nuevo} genera la URL /estudiantes/nuevo
+      Siempre usa @{} para las URLs en Thymeleaf, nunca escribas la ruta directo.
+  -->
+  <a th:href="@{/clientes/nuevo}" class="btn btn-success mb-3">+ Nuevo</a>
+
+  <!-- ══ TABLA ══════════════════════════════════════════════════
+       th:each="est, stat : ${lista}"
+         est  → el objeto de cada fila (accedes con est.campo)
+         stat → info extra: stat.count (desde 1), stat.index (desde 0)
+       ${lista} viene de model.addAttribute("lista",...) del controller
+       ADAPTAR: cambiar columnas y th:text según el lab
+  ═══════════════════════════════════════════════════════════════ -->
+  <table class="table table-bordered">
+    <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Documento</th>
+      <th>Acciones</th>
+      <!-- ADAPTAR: agregar/quitar <th> según el lab -->
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c, stat : ${lista}">
+
+      <!-- Número correlativo: empieza en 1 -->
+      <td th:text="${stat.count}"></td>
+
+      <!-- Campos simples: solo th:text con el nombre del atributo -->
+      <td th:text="${c.name}"></td>
+      <td th:text="${c.documentType}"></td>
+      <td th:text="${c.document}"></td>
+      <td>
+        <!-- Link al detalle
+             @{/ruta/{variable}(variable=${valor})}
+             genera: /estudiantes/3  si est.id = 3 -->
+        <a th:href="@{/clientes/editar/{id}(id=${c.id})}"
+           class="btn btn-sm btn-info">Editar</a>
+
+        <!-- Link al formulario de edición con el id del objeto -->
+        <a th:href="@{/clientes/eliminar/{id}(id=${c.id})}"
+           class="btn btn-sm btn-warning">Eliminar</a>
+      </td>
+    </tr>
+
+    <!-- Fila cuando no hay resultados
+         colspan debe ser igual al número de <th> que tengas arriba
+         ADAPTAR: cambiar el número de colspan según las columnas -->
+    <tr th:if="${#lists.isEmpty(lista)}">
+      <td colspan="9" class="text-center">No hay clientes.</td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>
